@@ -1,0 +1,750 @@
+/* ==========================================================
+   TABLE OF CONTENTS
+   1.  Base / Body
+   2.  Page Backgrounds (one class per page)
+   3.  Layout (main, page wrapper, info section)
+   4.  Home Card + Navigation
+   5.  Gallery (grid, art frames, close button)
+   6.  Commissions Page
+   7.  FAQ Page
+   8.  Testimonials Page
+   9.  Contact Page (form, buttons)
+   10. Art Studio (controls, canvas, export)
+   11. Responsive (media queries)
+   ========================================================== */
+
+
+/* ==========================================================
+   1. BASE / BODY
+   ========================================================== */
+
+/* Centers all page content in the middle of the screen */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+
+  /* Background image settings shared by every page */
+  background-attachment: fixed;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+
+/* ==========================================================
+   2. PAGE BACKGROUNDS
+   Add the matching class to <body> on each page
+   ========================================================== */
+
+body.home-bg {
+  background-image: url("../assets/waguri_frfr_6_Original.jpeg");
+}
+
+body.commissions-bg {
+  background-image: url("../assets/water.gif");
+}
+
+body.contact-bg {
+  background-image: url("../assets/Train.oi.gif");
+}
+
+body.gallery-bg {
+  background-image: url("../assets/water3.gif");
+}
+
+body.faq-bg {
+  background-image: url("../assets/water2.gif");
+}
+
+body.testimonials-bg {
+  background-image: url("../assets/earth.gif");
+}
+
+
+/* ==========================================================
+   3. LAYOUT
+   ========================================================== */
+
+/* <main>: full-width area that centers the cards */
+main {
+  width: 100%;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Vertical column that holds the page's cards (max 600px wide) */
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Wider version of the page wrapper (used by the art studio) */
+.studio-wrapper {
+  max-width: 900px;
+}
+
+/* Plain text/info block inside a card */
+.info-section {
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+  line-height: 1.6;
+}
+
+
+/* ==========================================================
+   4. HOME CARD + NAVIGATION
+   ========================================================== */
+
+/* Main frosted-glass card used on every page */
+.card {
+  width: 100%;
+  max-width: 480px;
+  padding: 35px 30px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 24px;
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  box-sizing: border-box;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Card lifts up when hovered */
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.25);
+}
+
+/* Card main title */
+.card h1 {
+  margin: 0 0 5px 0;
+  color: #2c3e50;
+  font-size: 28px;
+}
+
+/* Card subtitle (uppercase, spaced out) */
+.card h2 {
+  margin: 0 0 25px 0;
+  color: #4e7caf;
+  font-size: 18px;
+  font-weight: normal;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* Navigation: vertical stack of buttons */
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Each nav link styled as a button */
+nav a {
+  display: block;
+  background-color: #4464bd;
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 14px 20px;
+  border-radius: 12px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+/* Nav button hover: darker + slightly bigger */
+nav a:hover {
+  background-color: #324b94;
+  transform: scale(1.03);
+}
+
+
+/* ==========================================================
+   5. GALLERY
+   ========================================================== */
+
+/* Wider card for the gallery page */
+.gallery-card {
+  max-width: 1150px;
+  padding: 45px 40px;
+}
+
+/* 3-column grid of artworks */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-bottom: 30px;
+}
+
+/* White framed box around each artwork */
+.art-frame {
+  background-color: #ffffff;
+  border: 5px solid #4464bd;
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Frame lifts and grows on hover */
+.art-frame:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 12px 24px rgba(68, 100, 189, 0.25);
+}
+
+/* Artwork image (clickable to open full size) */
+.art-frame img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+  cursor: pointer;
+}
+
+/* Artwork title/caption under the image */
+.art-frame p {
+  margin: 14px 0 4px 0;
+  font-size: 16px;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+/* "X" button that closes the enlarged image */
+.close-btn {
+  position: absolute;
+  top: 25px;
+  right: 35px;
+  color: #ffffff;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.close-btn:hover {
+  color: #4464bd;
+}
+
+
+/* ==========================================================
+   6. COMMISSIONS PAGE
+   ========================================================== */
+
+/* Price list with no bullets */
+.price-list {
+  list-style: none;
+  padding: 0;
+  margin: 15px 0 20px 0;
+}
+
+/* Each row: name on the left, price on the right */
+.price-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #ddd;
+  font-size: 0.95rem;
+}
+
+/* No divider line after the last item */
+.price-list li:last-child {
+  border-bottom: none;
+}
+
+
+/* ==========================================================
+   7. FAQ PAGE
+   ========================================================== */
+
+/* One question/answer box (uses <details>) */
+.faq-item {
+  background-color: rgba(255, 255, 255, 0.6);
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+}
+
+/* The clickable question */
+.faq-item summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+/* The answer text */
+.faq-item p {
+  margin: 10px 0 0 0;
+  color: #444;
+}
+
+
+/* ==========================================================
+   8. TESTIMONIALS PAGE
+   ========================================================== */
+
+/* 2-column grid (overrides the 3 columns from .gallery-grid) */
+.testimonial-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* Individual testimonial box */
+.testimonial-card {
+  text-align: left;
+  padding: 20px;
+}
+
+/* The quote itself */
+.testimonial-text {
+  font-style: italic;
+  color: #2c3e50;
+  margin: 0 0 10px 0;
+}
+
+/* The customer's name, aligned right */
+.testimonial-name {
+  font-weight: bold;
+  color: #4464bd;
+  margin: 0;
+  text-align: right;
+}
+
+
+/* ==========================================================
+   9. CONTACT PAGE
+   ========================================================== */
+
+/* Whole contact section */
+.contact-section {
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.contact-section h2 {
+  margin-top: 0;
+}
+
+/* Form: fields stacked vertically */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+/* Label + input pair */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.95rem;
+}
+
+/* Text inputs, dropdown, and message box */
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+/* Darker border when a field is selected */
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: #555;
+}
+
+/* Dark Submit button */
+.submit-btn {
+  padding: 12px 18px;
+  background-color: #333;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  margin-top: 5px;
+}
+
+.submit-btn:hover {
+  background-color: #555;
+}
+
+/* Row holding Submit + Clear buttons side by side */
+.form-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+/* Submit takes twice the width of Clear */
+.form-buttons .submit-btn {
+  flex: 2;
+  margin-top: 0;
+}
+
+/* Light gray Clear button */
+.clear-btn {
+  flex: 1;
+  padding: 12px 18px;
+  background-color: #e0e0e0;
+  color: #333;
+  border: 1px solid #bbb;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.clear-btn:hover {
+  background-color: #cccccc;
+}
+
+
+/* ==========================================================
+   10. ART STUDIO
+   ========================================================== */
+
+/* ---- Studio container + two-column workspace ---- */
+
+.studio-container {
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+/* Controls on the left, preview on the right (wraps on small screens) */
+.studio-workspace {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 15px;
+}
+
+/* ---- Editor controls (left column) ---- */
+
+.editor-controls {
+  flex: 1 1 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.6);
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+/* Label + input pair */
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+
+/* Several controls placed side by side */
+.control-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.control-row .control-group {
+  flex: 1;
+}
+
+/* Text boxes, textareas, and dropdowns in the editor */
+.editor-controls input[type="text"],
+.editor-controls textarea,
+.editor-controls select {
+  padding: 8px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Color picker */
+.editor-controls input[type="color"] {
+  width: 45px;
+  height: 34px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+/* Checkbox with its label text */
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+/* 3x3 grid of text position buttons */
+.position-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+
+.pos-btn {
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 5px;
+  font-size: 0.78rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+.pos-btn:hover {
+  background: #f0f0f0;
+}
+
+/* ---- Preview column (right column) ---- */
+
+.preview-column {
+  flex: 1 1 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Gray dashed box that surrounds the canvas */
+.canvas-wrapper {
+  background: #e9ecef;
+  padding: 16px;
+  border-radius: 10px;
+  border: 2px dashed #adb5bd;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* The pink gradient card the user designs on */
+.art-canvas {
+  width: 100%;
+  height: 360px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+  border: 6px solid #ffd166;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  position: relative;
+}
+
+/* Draggable text box on top of the canvas */
+.custom-text-box {
+  background-color: rgba(0, 0, 0, 0.55);
+  border: 1px dashed rgba(255, 255, 255, 0.8);
+  border-radius: 8px;
+  padding: 16px 20px;
+  max-width: 85%;
+  text-align: center;
+  position: relative;
+  cursor: move;
+}
+
+/* Little "drag" tag above the text box */
+.drag-handle {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff;
+  color: #333;
+  font-size: 0.7rem;
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* The message text shown in the text box */
+.sample-message {
+  font-family: 'Fredoka', sans-serif;
+  color: #ffffff;
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+/* ---- Export bar (format dropdown + download button) ---- */
+
+.export-bar {
+  display: flex;
+  gap: 10px;
+}
+
+.export-bar select {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #bbb;
+  font-size: 0.95rem;
+}
+
+.export-btn {
+  flex: 1;
+  padding: 10px 16px;
+  background-color: #333;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.export-btn:hover {
+  background-color: #555;
+}
+
+/* ---- Art card preview (simple image card with text on top) ---- */
+
+.art-card-preview {
+  width: 100%;
+  height: 300px;
+  border-radius: 12px;
+  background-color: #2b2b2b;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Text shown on the art card */
+#cardText {
+  color: #ffffff;
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin: 0;
+  word-break: break-word;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+
+/* ==========================================================
+   11. RESPONSIVE (screens 850px wide or smaller)
+   Kept at the very end so they override the rules above
+   ========================================================== */
+
+@media (max-width: 850px) {
+  /* Gallery becomes a single column */
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Testimonials become a single column */
+  .testimonial-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Home page: wide layout ---- */
+.home-wrapper {
+  max-width: 1000px;
+}
+
+.wide-card {
+  max-width: 100%;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.menu-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background-color: #ffffff;
+  border: 4px solid #4464bd;
+  border-radius: 18px;
+  padding: 24px 16px;
+  text-decoration: none;
+  color: #2c3e50;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.menu-tile strong {
+  font-size: 18px;
+}
+
+.menu-tile span {
+  font-size: 0.85rem;
+  color: #4e7caf;
+}
+
+.menu-tile:hover {
+  transform: translateY(-6px) scale(1.03);
+  background-color: #f2f5ff;
+  box-shadow: 0 12px 24px rgba(68, 100, 189, 0.25);
+}
+
+.info-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  text-align: left;
+  line-height: 1.6;
+}
+
+.info-box h3 {
+  margin: 0 0 8px 0;
+  color: #2c3e50;
+}
+
+.info-box p {
+  margin: 0;
+  color: #444;
+}
+
+@media (max-width: 850px) {
+  .menu-grid,
+  .info-columns {
+    grid-template-columns: 1fr;
+  }
+}

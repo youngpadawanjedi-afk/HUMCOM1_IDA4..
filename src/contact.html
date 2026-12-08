@@ -1,0 +1,88 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact Me - My Website</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="contact-bg">
+  <main>
+    <div class="page-wrapper">
+
+
+     
+      <div class="card">
+        <h1>Contact Me!</h1>
+        <nav>
+          <a href="index.html">Home</a>
+         
+        </nav>
+      </div>
+
+
+      <section class="card contact-section">
+        <h2>Send a Message</h2>
+        <p>Have a question, want to request a commission, or just want to leave feedback? Fill out the form below!</p>
+
+
+       
+        <form class="contact-form">
+          <div class="form-group">
+            <label for="sender-name"><strong>Name / Username</strong></label>
+            <input type="text" id="sender-name" name="Name" placeholder="Username or Name " required>
+          </div>
+
+
+         
+          <div class="form-group">
+            <label for="sender-email"><strong>Email Address</strong></label>
+            <input type="email" id="sender-email" name="Email" placeholder="you@example.com" required>
+          </div>
+
+
+         
+          <div class="form-group">
+            <label for="contact-topic"><strong>What is this about?</strong></label>
+            <select id="contact-topic" name="Topic" required>
+              <option value="" disabled selected>Select a reason...</option>
+              <option value="Commission">Commission Request</option>
+              <option value="Inquiry">General Inquiry / Question</option>
+              <option value="Feedback">Website / Art Feedback</option>
+            </select>
+          </div>
+
+
+         
+          <div class="form-group">
+            <label for="sender-message"><strong>Your Message</strong></label>
+            <textarea id="sender-message" name="Message" rows="5" placeholder="Write your inquiry, commission details, or feedback here..." required></textarea>
+          </div>
+
+
+         
+          <div class="form-buttons">
+            <button type="submit" class="submit-btn">Send Message ✉️</button>
+            <button type="reset" class="clear-btn">Clear Form</button>
+          </div>
+
+
+
+
+         
+         
+
+
+        </form>
+      </section>
+
+
+    </div>
+  </main>
+</body>
+</html>
+
+
+

@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Art Card Studio - My Website</title>
+  <link rel="stylesheet" href="./style.css">
+  <link href="https://googleapis.com" rel="stylesheet">
+</head>
+<body class="home-bg">
+  <main>
+    <div class="page-wrapper studio-wrapper">
+
+
+     
+      <div class="card">
+        <h1>Art Card Studio</h1>
+        <nav>
+          <a href="index.html">Home</a>
+         
+        </nav>
+      </div>
+
+
+     
+      <section class="card studio-container">
+        <h2>Create Custom Art Card</h2>
+
+
+        <div class="studio-workspace">
+         
+         
+          <form class="editor-controls">
+           
+           
+            <div class="control-group">
+              <label for="bg-upload"><strong>1. Import Background</strong></label>
+              <input type="file" id="bg-upload" accept="image/*">
+            </div>
+
+
+           
+            <div class="control-group">
+              <label for="card-msg"><strong>2. Add Message</strong></label>
+              <textarea id="card-msg" rows="2" placeholder="Type your art card message here..."></textarea>
+            </div>
+
+
+           
+            <div class="control-row">
+              <div class="control-group">
+                <label for="font-choice"><strong>3. Font</strong></label>
+                <select id="font-choice">
+                  <option>Fredoka (Cute)</option>
+                  <option>Playfair Display (Serif)</option>
+                  <option>Space Mono (Retro)</option>
+                  <option>Arial (Clean)</option>
+                </select>
+              </div>
+
+
+              <div class="control-group">
+                <label for="text-color"><strong>4. Text Color</strong></label>
+                <input type="color" id="text-color" value="#ffffff">
+              </div>
+            </div>
+
+
+            <!--------------->
+            <div class="control-group">
+              <label><strong>5. Text Position</strong></label>
+              <div class="position-grid">
+                <label class="pos-btn"><input type="radio" name="pos"> ↖ Top Left</label>
+                <label class="pos-btn"><input type="radio" name="pos"> ↑ Top</label>
+                <label class="pos-btn"><input type="radio" name="pos"> ↗ Top Right</label>
+                <label class="pos-btn"><input type="radio" name="pos"> ← Left</label>
+                <label class="pos-btn"><input type="radio" name="pos" checked> • Center</label>
+                <label class="pos-btn"><input type="radio" name="pos"> → Right</label>
+                <label class="pos-btn"><input type="radio" name="pos"> ↙ Bottom Left</label>
+                <label class="pos-btn"><input type="radio" name="pos"> ↓ Bottom</label>
+                <label class="pos-btn"><input type="radio" name="pos"> ↘ Bottom Right</label>
+              </div>
+            </div>
+
+
+            <!---------->
+            <div class="control-group">
+              <label class="checkbox-label">
+                <input type="checkbox" checked> <strong>6. Add Card Border</strong>
+              </label>
+              <div class="control-row">
+                <select aria-label="Border Style">
+                  <option>Solid Frame</option>
+                  <option>Dashed Stitch</option>
+                  <option>Double Vintage</option>
+                </select>
+                <input type="color" value="#ffd166" aria-label="Border Color">
+              </div>
+            </div>
+
+
+            <!----------->
+            <div class="control-group">
+              <label class="checkbox-label">
+                <input type="checkbox" checked> <strong>7. Add Custom Text Box</strong>
+              </label>
+              <div class="control-row">
+                <label>Box Fill: <input type="color" value="#000000"></label>
+                <label>Opacity: <input type="range" min="0" max="100" value="60"></label>
+              </div>
+            </div>
+
+
+          </form>
+
+
+          <!---------->
+          <div class="preview-column">
+            <div class="canvas-wrapper">
+              <div class="art-canvas">
+                <div class="custom-text-box" title="Text Box Area">
+                  <span class="drag-handle">✥ Move</span>
+                  <p class="sample-message">Your Custom Message Here &lt;3</p>
+                </div>
+              </div>
+            </div>
+
+
+            <!---------->
+            <div class="export-bar">
+              <select aria-label="Export Format">
+                <option>PNG (High Quality)</option>
+                <option>JPG (Small File)</option>
+                <option>PDF (Print Ready)</option>
+              </select>
+              <button type="button" class="export-btn">⬇ Export Art Card</button>
+            </div>
+          </div>
+
+
+        </div>
+      </section>
+
+
+    </div>
+  </main>
+</body>
+</html>
+
+
+
