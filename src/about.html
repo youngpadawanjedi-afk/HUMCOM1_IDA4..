@@ -1,52 +1,40 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <title>Art Card Studio - My Website</title>
   <link rel="stylesheet" href="./style.css">
-  <link href="https://googleapis.com" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka&family=Playfair+Display&family=Space+Mono&display=swap" rel="stylesheet">
 </head>
 <body class="home-bg">
+
   <main>
     <div class="page-wrapper studio-wrapper">
 
-
-     
       <div class="card">
         <h1>Art Card Studio</h1>
         <nav>
           <a href="index.html">Home</a>
-         
         </nav>
       </div>
 
-
-     
       <section class="card studio-container">
         <h2>Create Custom Art Card</h2>
 
-
         <div class="studio-workspace">
-         
-         
+
           <form class="editor-controls">
-           
-           
+
             <div class="control-group">
               <label for="bg-upload"><strong>1. Import Background</strong></label>
               <input type="file" id="bg-upload" accept="image/*">
             </div>
 
-
-           
             <div class="control-group">
               <label for="card-msg"><strong>2. Add Message</strong></label>
               <textarea id="card-msg" rows="2" placeholder="Type your art card message here..."></textarea>
             </div>
 
-
-           
             <div class="control-row">
               <div class="control-group">
                 <label for="font-choice"><strong>3. Font</strong></label>
@@ -58,15 +46,12 @@
                 </select>
               </div>
 
-
               <div class="control-group">
                 <label for="text-color"><strong>4. Text Color</strong></label>
                 <input type="color" id="text-color" value="#ffffff">
               </div>
             </div>
 
-
-            <!--------------->
             <div class="control-group">
               <label><strong>5. Text Position</strong></label>
               <div class="position-grid">
@@ -82,8 +67,6 @@
               </div>
             </div>
 
-
-            <!---------->
             <div class="control-group">
               <label class="checkbox-label">
                 <input type="checkbox" checked> <strong>6. Add Card Border</strong>
@@ -98,8 +81,6 @@
               </div>
             </div>
 
-
-            <!----------->
             <div class="control-group">
               <label class="checkbox-label">
                 <input type="checkbox" checked> <strong>7. Add Custom Text Box</strong>
@@ -110,11 +91,8 @@
               </div>
             </div>
 
-
           </form>
 
-
-          <!---------->
           <div class="preview-column">
             <div class="canvas-wrapper">
               <div class="art-canvas">
@@ -125,8 +103,12 @@
               </div>
             </div>
 
+            <!-- Add / remove text boxes -->
+            <div class="export-bar">
+              <button type="button" class="export-btn" id="add">＋ Add Text</button>
+              <button type="button" class="export-btn" id="del">− Remove Text</button>
+            </div>
 
-            <!---------->
             <div class="export-bar">
               <select aria-label="Export Format">
                 <option>PNG (High Quality)</option>
@@ -137,15 +119,35 @@
             </div>
           </div>
 
-
         </div>
       </section>
 
-
     </div>
   </main>
+
+<script>
+const $=s=>document.querySelector(s), cv=$('.art-canvas'), c=document.querySelectorAll('input[type=color]'), radios=document.querySelectorAll('[name=pos]');
+let box=$('.custom-text-box'), d;
+const txt=()=>box.querySelector('p');
+const move=()=>box.style.transform=`translate(${-(box.i%3)*50}%,${-(box.i/3|0)*50}%) translate(${box.x}px,${box.y}px)`;
+const place=i=>{box.i=i;box.x=box.y=0;Object.assign(box.style,{position:'absolute',width:'max-content',touchAction:'none',left:['5%','50%','95%'][i%3],top:['8%','50%','92%'][i/3|0]});move()};
+const pick=b=>{document.querySelectorAll('.custom-text-box').forEach(o=>o.style.outline='');box=b;b.style.outline='2px solid #ffd166';$('#card-msg').value=txt().textContent;c[0].value=txt().dataset.c||'#ffffff';$('#font-choice').selectedIndex=txt().dataset.f||0;radios[b.i].checked=true};
+
+$('#card-msg').oninput=e=>txt().textContent=e.target.value;
+c[0].oninput=e=>txt().style.color=txt().dataset.c=e.target.value;
+$('#font-choice').onchange=e=>{txt().style.fontFamily=e.target.value.split(' (')[0];txt().dataset.f=e.target.selectedIndex};
+radios.forEach((r,i)=>r.onchange=()=>place(i));
+$('#bg-upload').onchange=e=>cv.style.background=`url(${URL.createObjectURL(e.target.files[0])}) center/cover`;
+
+$('#add').onclick=()=>{const n=box.cloneNode(true);n.querySelector('p').textContent='New text';cv.append(n);box=n;place(4);pick(n)};
+$('#del').onclick=()=>{const all=[...document.querySelectorAll('.custom-text-box')];if(all.length>1){const old=box;pick(all.find(o=>o!=old));old.remove()}};
+
+cv.onpointerdown=e=>{const b=e.target.closest('.custom-text-box');if(!b)return;pick(b);b.setPointerCapture(e.pointerId);d=[e.clientX-b.x,e.clientY-b.y]};
+cv.onpointermove=e=>{if(d){box.x=e.clientX-d[0];box.y=e.clientY-d[1];move()}};
+cv.onpointerup=cv.onpointercancel=()=>d=0;
+
+place(4);pick(box);
+</script>
+
 </body>
 </html>
-
-
-

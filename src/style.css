@@ -1,5 +1,5 @@
 /* ==========================================================
-   TABLE OF CONTENTS
+   TABLE OF CONTENTS 
    1.  Base / Body
    2.  Page Backgrounds (one class per page)
    3.  Layout (main, page wrapper, info section)
@@ -11,6 +11,7 @@
    9.  Contact Page (form, buttons)
    10. Art Studio (controls, canvas, export)
    11. Responsive (media queries)
+   12. Commission table seperate 
    ========================================================== */
 
 
@@ -747,4 +748,87 @@ nav a:hover {
   .info-columns {
     grid-template-columns: 1fr;
   }
+}
+
+
+
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 15px;
+}
+
+
+.commission-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 3px solid #4464bd;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: #ffffff;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+
+.commission-table caption {
+  margin-bottom: 8px;
+  color: #4e7caf;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: left;
+}
+
+
+.commission-table thead th {
+  background-color: #4464bd;
+  color: #ffffff;
+  padding: 12px 14px;
+  font-size: 0.95rem;
+}
+
+
+.commission-table th,
+.commission-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #ddd;
+  color: #444;
+}
+
+
+.commission-table tbody th {
+  color: #2c3e50;
+  font-weight: bold;
+  background-color: #f2f5ff;
+}
+
+
+.commission-table tbody tr:last-child th,
+.commission-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+
+.commission-table tbody tr:hover td {
+  background-color: #f2f5ff;
+}
+
+
+.steps-list {
+  margin: 15px 0 20px 0;
+  padding-left: 22px;
+}
+
+.steps-list li {
+  padding: 6px 0;
+  font-size: 0.95rem;
+  color: #444;
+}
+
+.steps-list li::marker {
+  color: #4464bd;
+  font-weight: bold;
 }
