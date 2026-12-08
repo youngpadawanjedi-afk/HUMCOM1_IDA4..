@@ -13,4 +13,4 @@ Page lists:
 6. contact.html 
 7. testimonials.html 
 8. template.html 
-
+9. create.html

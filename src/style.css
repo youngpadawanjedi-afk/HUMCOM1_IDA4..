@@ -11,7 +11,7 @@
    9.  Contact Page (form, buttons)
    10. Art Studio (controls, canvas, export)
    11. Responsive (media queries)
-   12. Commission table seperate 
+   12. Commission table Seperate 
    ========================================================== */
 
 
@@ -29,7 +29,7 @@ body {
   font-family: "Helvetica Neue", Arial, sans-serif;
 
   /* Background image settings shared by every page */
-  background-attachment: fixed;
+  background-attachment: scroll;
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -83,7 +83,7 @@ main {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  gap: 10px 0;
   width: 100%;
   max-width: 600px;
   margin: 0 auto;
@@ -112,7 +112,7 @@ main {
 .card {
   width: 100%;
   max-width: 480px;
-  padding: 35px 30px;
+  padding: 24px 18px;
   border: 1px solid rgba(255, 255, 255, 0.6);
   border-radius: 24px;
   background-color: rgba(255, 255, 255, 0.88);
@@ -180,7 +180,7 @@ nav a:hover {
 /* Wider card for the gallery page */
 .gallery-card {
   max-width: 1150px;
-  padding: 45px 40px;
+  padding: 28px 16px;
 }
 
 /* 3-column grid of artworks */
@@ -367,7 +367,7 @@ nav a:hover {
   border: 1px solid #ccc;
   border-radius: 8px;
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 16px;
   box-sizing: border-box;
   background-color: rgba(255, 255, 255, 0.9);
 }
