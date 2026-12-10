@@ -6,29 +6,56 @@
   <title>Art Card Studio - My Website</title>
   <link rel="stylesheet" href="./style.css">
   <link href="https://fonts.googleapis.com/css2?family=Fredoka&family=Playfair+Display&family=Space+Mono&display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    .art-canvas { position: relative; overflow: hidden; }
+    .custom-text-box { z-index: 2; }
+    .sample-message { white-space: pre-wrap; }
+
+    .overlay-img {
+      position: absolute; z-index: 1; transform: translate(-50%, -50%);
+      height: auto; cursor: move; touch-action: none;
+      user-select: none; -webkit-user-drag: none;
+    }
+    #ov-list { display: flex; flex-direction: column; gap: 4px; margin: 6px 0; }
+
+    .tpl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
+    .tpl-btn { height: 42px; padding: 0; border: 2px solid transparent; border-radius: 8px; cursor: pointer; }
+    .tpl-btn.on { border-color: #ffd166; box-shadow: 0 0 0 2px rgba(255, 209, 102, .4); }
+  </style>
 </head>
 <body class="home-bg">
 
   <main>
-    <div class="page-wrapper studio-wrapper">
+    <div class="page-wrapper studio-wrapper wide-card">
 
-      <div class="card">
+      <div class="card wide-card">
         <h1>Art Card Studio</h1>
         <nav>
           <a href="index.html">Home</a>
         </nav>
       </div>
 
-      <section class="card studio-container">
+      <section class="card studio-container wide-card">
         <h2>Create Custom Art Card</h2>
 
         <div class="studio-workspace">
 
-          <form class="editor-controls">
+          <form class="editor-controls" onsubmit="return false">
 
             <div class="control-group">
-              <label for="bg-upload"><strong>1. Import Background</strong></label>
-              <input type="file" id="bg-upload" accept="image/*">
+              <label><strong>1. Background</strong></label>
+              <div class="control-row">
+                <label><input type="radio" name="bgmode" value="upload" checked> Import image</label>
+                <label><input type="radio" name="bgmode" value="template"> Pick a template</label>
+              </div>
+              <div id="bg-upload-wrap">
+                <input type="file" id="bg-upload" accept="image/*" aria-label="Import Background">
+              </div>
+              <div id="tpl-wrap" hidden>
+                <div class="tpl-grid" id="tpl-grid"></div>
+                <small id="tpl-name"></small>
+              </div>
             </div>
 
             <div class="control-group">
@@ -54,7 +81,12 @@
             </div>
 
             <div class="control-group">
-              <label><strong>5. Text Position</strong></label>
+              <label for="text-size"><strong>5. Text Size</strong> <span id="size-val">24px</span></label>
+              <input type="range" id="text-size" min="10" max="120" value="24">
+            </div>
+
+            <div class="control-group">
+              <label><strong>6. Text Position</strong></label>
               <div class="position-grid">
                 <label class="pos-btn"><input type="radio" name="pos"> ↖ Top Left</label>
                 <label class="pos-btn"><input type="radio" name="pos"> ↑ Top</label>
@@ -70,26 +102,59 @@
 
             <div class="control-group">
               <label class="checkbox-label">
-                <input type="checkbox" checked> <strong>6. Add Card Border</strong>
+                <input type="checkbox" id="border-on" checked> <strong>7. Add Card Border</strong>
               </label>
               <div class="control-row">
-                <select aria-label="Border Style">
+                <select id="border-style" aria-label="Border Style">
                   <option>Solid Frame</option>
                   <option>Dashed Stitch</option>
                   <option>Double Vintage</option>
                 </select>
-                <input type="color" value="#ffd166" aria-label="Border Color">
+                <input type="color" id="border-color" value="#ffd166" aria-label="Border Color">
               </div>
             </div>
 
             <div class="control-group">
               <label class="checkbox-label">
-                <input type="checkbox" checked> <strong>7. Add Custom Text Box</strong>
+                <input type="checkbox" id="fill-on" checked> <strong>8. Add Custom Text Box</strong>
               </label>
               <div class="control-row">
-                <label>Box Fill: <input type="color" value="#000000"></label>
-                <label>Opacity: <input type="range" min="0" max="100" value="60"></label>
+                <label>Box Fill: <input type="color" id="fill-color" value="#000000"></label>
+                <label>Opacity: <input type="range" id="fill-opacity" min="0" max="100" value="60"></label>
               </div>
+            </div>
+
+            <div class="control-group">
+              <label for="ov-upload"><strong>9. Overlay Images (max 3)</strong></label>
+              <input type="file" id="ov-upload" accept="image/*" multiple>
+              <small id="ov-note">0 / 3 added</small>
+              <div id="ov-list"></div>
+              <div id="ov-controls" hidden>
+                <div class="control-row">
+                  <label>Size: <input type="range" id="ov-size" min="5" max="100" value="30"></label>
+                  <label>Opacity: <input type="range" id="ov-opacity" min="10" max="100" value="100"></label>
+                </div>
+                <button type="button" class="export-btn" id="ov-del">Remove selected overlay</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label for="aspect"><strong>10. Card Shape (Aspect Ratio)</strong></label>
+              <select id="aspect">
+                <optgroup label="Landscape">
+                  <option value="16/9">Landscape 16:9</option>
+                  <option value="4/3">Landscape 4:3</option>
+                  <option value="3/2" selected>Landscape 3:2</option>
+                </optgroup>
+                <optgroup label="Square">
+                  <option value="1/1">Square 1:1</option>
+                </optgroup>
+                <optgroup label="Portrait">
+                  <option value="3/4">Portrait 3:4</option>
+                  <option value="2/3">Portrait 2:3</option>
+                  <option value="9/16">Portrait 9:16</option>
+                </optgroup>
+              </select>
             </div>
 
           </form>
@@ -104,19 +169,18 @@
               </div>
             </div>
 
-            <!-- Add / remove text boxes -->
             <div class="export-bar">
               <button type="button" class="export-btn" id="add">＋ Add Text</button>
               <button type="button" class="export-btn" id="del">− Remove Text</button>
             </div>
 
             <div class="export-bar">
-              <select aria-label="Export Format">
+              <select id="export-format" aria-label="Export Format">
                 <option>PNG (High Quality)</option>
                 <option>JPG (Small File)</option>
                 <option>PDF (Print Ready)</option>
               </select>
-              <button type="button" class="export-btn">⬇ Export Art Card</button>
+              <button type="button" class="export-btn" id="export">⬇ Export Art Card</button>
             </div>
           </div>
 
@@ -126,29 +190,516 @@
     </div>
   </main>
 
+  <!-- all scripts mentioned here -->
+
 <script>
-const $=s=>document.querySelector(s), cv=$('.art-canvas'), c=document.querySelectorAll('input[type=color]'), radios=document.querySelectorAll('[name=pos]');
-let box=$('.custom-text-box'), d;
-const txt=()=>box.querySelector('p');
-const move=()=>box.style.transform=`translate(${-(box.i%3)*50}%,${-(box.i/3|0)*50}%) translate(${box.x}px,${box.y}px)`;
-const place=i=>{box.i=i;box.x=box.y=0;Object.assign(box.style,{position:'absolute',width:'max-content',touchAction:'none',left:['5%','50%','95%'][i%3],top:['8%','50%','92%'][i/3|0]});move()};
-const pick=b=>{document.querySelectorAll('.custom-text-box').forEach(o=>o.style.outline='');box=b;b.style.outline='2px solid #ffd166';$('#card-msg').value=txt().textContent;c[0].value=txt().dataset.c||'#ffffff';$('#font-choice').selectedIndex=txt().dataset.f||0;radios[b.i].checked=true};
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const cv = $('.art-canvas');
+const radios = $$('[name=pos]');
+let box = $('.custom-text-box'), drag = null;
 
-$('#card-msg').oninput=e=>txt().textContent=e.target.value;
-c[0].oninput=e=>txt().style.color=txt().dataset.c=e.target.value;
-$('#font-choice').onchange=e=>{txt().style.fontFamily=e.target.value.split(' (')[0];txt().dataset.f=e.target.selectedIndex};
-radios.forEach((r,i)=>r.onchange=()=>place(i));
-$('#bg-upload').onchange=e=>cv.style.background=`url(${URL.createObjectURL(e.target.files[0])}) center/cover`;
+const FONT_STACKS = {
+  'Fredoka': "'Fredoka', sans-serif",
+  'Playfair Display': "'Playfair Display', serif",
+  'Space Mono': "'Space Mono', monospace",
+  'Arial': "Arial, Helvetica, sans-serif"
+};
 
-$('#add').onclick=()=>{const n=box.cloneNode(true);n.querySelector('p').textContent='New text';cv.append(n);box=n;place(4);pick(n)};
-$('#del').onclick=()=>{const all=[...document.querySelectorAll('.custom-text-box')];if(all.length>1){const old=box;pick(all.find(o=>o!=old));old.remove()}};
+const txt = () => box.querySelector('p');
 
-cv.onpointerdown=e=>{const b=e.target.closest('.custom-text-box');if(!b)return;pick(b);b.setPointerCapture(e.pointerId);d=[e.clientX-b.x,e.clientY-b.y]};
-cv.onpointermove=e=>{if(d){box.x=e.clientX-d[0];box.y=e.clientY-d[1];move()}};
-cv.onpointerup=cv.onpointercancel=()=>d=0;
+const move = () => {
+  box.style.transform =
+    `translate(${-(box.i % 3) * 50}%,${-(box.i / 3 | 0) * 50}%) translate(${box.x}px,${box.y}px)`;
+};
 
-place(4);pick(box);
+function clampBox(b) {
+  const prev = box; box = b;
+  move();
+  const r = b.getBoundingClientRect(), c = cv.getBoundingClientRect();
+  const L = c.left + cv.clientLeft, T = c.top + cv.clientTop;
+  const R = L + cv.clientWidth, B = T + cv.clientHeight;
+  let dx = 0, dy = 0;
+  if (r.width >= cv.clientWidth || r.left < L) dx = L - r.left;
+  else if (r.right > R) dx = R - r.right;
+  if (r.height >= cv.clientHeight || r.top < T) dy = T - r.top;
+  else if (r.bottom > B) dy = B - r.bottom;
+  if (dx || dy) { b.x += dx; b.y += dy; move(); }
+  box = prev;
+}
+const clampAll = () => $$('.custom-text-box').forEach(clampBox);
+
+const place = i => {
+  box.i = i; box.x = box.y = 0;
+  Object.assign(box.style, {
+    position: 'absolute', width: 'max-content', touchAction: 'none',
+    left: ['5%', '50%', '95%'][i % 3],
+    top:  ['8%', '50%', '92%'][i / 3 | 0]
+  });
+  move();
+  clampBox(box);
+};
+
+const pick = b => {
+  $$('.custom-text-box').forEach(o => o.style.outline = '');
+  $$('.overlay-img').forEach(o => o.style.outline = '');
+  if (selOv) { selOv = null; updateOvUI(); }
+  box = b;
+  b.style.outline = '2px solid #ffd166';
+  $('#card-msg').value = txt().textContent;
+  $('#text-color').value = txt().dataset.c || '#ffffff';
+  $('#font-choice').selectedIndex = txt().dataset.f || 0;
+  radios[b.i].checked = true;
+  const sz = txt().dataset.s || Math.round(parseFloat(getComputedStyle(txt()).fontSize));
+  $('#text-size').value = sz;
+  $('#size-val').textContent = sz + 'px';
+};
+
+$('#card-msg').oninput = e => { txt().textContent = e.target.value; clampBox(box); };
+
+$('#text-color').oninput = e => {
+  txt().style.color = txt().dataset.c = e.target.value;
+};
+
+$('#font-choice').onchange = e => {
+  const name = e.target.value.split(' (')[0];
+  txt().style.fontFamily = FONT_STACKS[name] || name;
+  txt().dataset.f = e.target.selectedIndex;
+  clampBox(box);
+};
+
+$('#text-size').oninput = e => {
+  const v = e.target.value;
+  txt().dataset.s = v;
+  txt().style.fontSize = v + 'px';
+  $('#size-val').textContent = v + 'px';
+  clampBox(box);
+};
+
+radios.forEach((r, i) => r.onchange = () => place(i));
+
+const TEMPLATES = [
+  { name: 'Sunset',         type: 'linear', angle: 135, stops: ['#ff9a8b', '#ff6a88', '#ff99ac'] },
+  { name: 'Ocean',          type: 'linear', angle: 160, stops: ['#2193b0', '#6dd5ed'] },
+  { name: 'Midnight',       type: 'linear', angle: 180, stops: ['#0f2027', '#203a43', '#2c5364'] },
+  { name: 'Lavender Dream', type: 'linear', angle: 135, stops: ['#e0c3fc', '#8ec5fc'] },
+  { name: 'Mint Fresh',     type: 'linear', angle: 120, stops: ['#84fab0', '#8fd3f4'] },
+  { name: 'Candy Pop',      type: 'linear', angle: 90,  stops: ['#fbc2eb', '#a6c1ee'] },
+  { name: 'Golden Hour',    type: 'linear', angle: 45,  stops: ['#f6d365', '#fda085'] },
+  { name: 'Forest',         type: 'linear', angle: 160, stops: ['#134e5e', '#71b280'] },
+  { name: 'Spotlight',      type: 'radial',             stops: ['#4a4a7a', '#0b0b1a'] }
+];
+let tplIndex = 0, bgURL = null, bgImg = null;
+
+const stopsCSS = t => t.stops.map((c, i) => `${c} ${Math.round(i / (t.stops.length - 1) * 100)}%`).join(',');
+const tplCSS = t => t.type === 'radial'
+  ? `radial-gradient(circle at center, ${stopsCSS(t)})`
+  : `linear-gradient(${t.angle}deg, ${stopsCSS(t)})`;
+
+function tplFill(ctx, t, W, H) {
+  let g;
+  if (t.type === 'radial') {
+    g = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.hypot(W / 2, H / 2));
+  } else {
+    const a = t.angle * Math.PI / 180, sx = Math.sin(a), sy = -Math.cos(a);
+    const L = Math.abs(W * sx) + Math.abs(H * sy);
+    g = ctx.createLinearGradient(W / 2 - sx * L / 2, H / 2 - sy * L / 2, W / 2 + sx * L / 2, H / 2 + sy * L / 2);
+  }
+  t.stops.forEach((c, i) => g.addColorStop(i / (t.stops.length - 1), c));
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+}
+
+const bgMode = () => $('input[name=bgmode]:checked').value;
+
+function applyBackground() {
+  const mode = bgMode();
+  $('#bg-upload-wrap').hidden = mode !== 'upload';
+  $('#tpl-wrap').hidden = mode !== 'template';
+  if (mode === 'template') {
+    cv.style.background = `${tplCSS(TEMPLATES[tplIndex])} border-box`;
+  } else if (bgURL) {
+    cv.style.background = `url("${bgURL}") center/cover no-repeat border-box`;
+  } else {
+    cv.style.background = '';
+  }
+  $$('.tpl-btn').forEach((b, i) => b.classList.toggle('on', i === tplIndex));
+  $('#tpl-name').textContent = 'Selected: ' + TEMPLATES[tplIndex].name;
+}
+
+TEMPLATES.forEach((t, i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'tpl-btn';
+  b.title = b.ariaLabel = t.name;
+  b.style.background = tplCSS(t);
+  b.onclick = () => { tplIndex = i; applyBackground(); };
+  $('#tpl-grid').append(b);
+});
+
+$$('input[name=bgmode]').forEach(r => r.onchange = applyBackground);
+
+$('#bg-upload').onchange = e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (bgURL) URL.revokeObjectURL(bgURL);
+  bgURL = URL.createObjectURL(file);
+  bgImg = new Image();
+  bgImg.src = bgURL;
+  applyBackground();
+};
+
+const MAX_OV = 3;
+let selOv = null;
+const ovs = () => $$('.overlay-img');
+
+function layoutOv(o) {
+  o.style.left = o.cx * 100 + '%';
+  o.style.top = o.cy * 100 + '%';
+  o.style.width = o.w * 100 + '%';
+}
+
+function updateOvUI() {
+  const list = $('#ov-list');
+  list.textContent = '';
+  ovs().forEach((o, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'export-btn';
+    b.textContent = `${o === selOv ? '▶ ' : ''}Overlay ${i + 1}: ${o.dataset.name}`;
+    b.onclick = () => selectOv(o);
+    list.append(b);
+  });
+  $('#ov-note').textContent = `${ovs().length} / ${MAX_OV} added`;
+  $('#ov-upload').disabled = ovs().length >= MAX_OV;
+  $('#ov-controls').hidden = !selOv;
+  if (selOv) {
+    $('#ov-size').value = Math.round(selOv.w * 100);
+    $('#ov-opacity').value = Math.round(selOv.alpha * 100);
+  }
+}
+
+function selectOv(o) {
+  $$('.custom-text-box').forEach(x => x.style.outline = '');
+  $$('.overlay-img').forEach(x => x.style.outline = '');
+  selOv = o;
+  o.style.outline = '2px solid #ffd166';
+  updateOvUI();
+}
+
+$('#ov-upload').onchange = e => {
+  const files = [...e.target.files].filter(f => f.type.startsWith('image/'));
+  const room = MAX_OV - ovs().length;
+  files.slice(0, room).forEach(f => {
+    const img = new Image();
+    img.src = URL.createObjectURL(f);
+    img.className = 'overlay-img';
+    img.alt = f.name;
+    img.draggable = false;
+    img.dataset.name = f.name.slice(0, 24);
+    const n = ovs().length;
+    img.cx = 0.5 + n * 0.06; img.cy = 0.5 + n * 0.06; img.w = 0.3; img.alpha = 1;
+    layoutOv(img);
+    cv.append(img);
+    selectOv(img);
+  });
+  if (files.length > room) {
+    $('#ov-note').textContent = `Max ${MAX_OV} overlays — extra files were ignored`;
+  }
+  e.target.value = '';
+  $('#ov-upload').disabled = ovs().length >= MAX_OV;
+};
+
+$('#ov-size').oninput = e => {
+  if (!selOv) return;
+  selOv.w = e.target.value / 100;
+  layoutOv(selOv);
+};
+
+$('#ov-opacity').oninput = e => {
+  if (!selOv) return;
+  selOv.alpha = e.target.value / 100;
+  selOv.style.opacity = selOv.alpha;
+};
+
+$('#ov-del').onclick = () => {
+  if (!selOv) return;
+  URL.revokeObjectURL(selOv.src);
+  selOv.remove();
+  selOv = null;
+  updateOvUI();
+  pick(box);
+};
+
+$('#add').onclick = () => {
+  const n = box.cloneNode(true);
+  n.querySelector('p').textContent = 'New text';
+  cv.append(n);
+  box = n;
+  place(4);
+  pick(n);
+  applyFill();
+};
+
+$('#del').onclick = () => {
+  const all = $$('.custom-text-box');
+  if (all.length > 1) {
+    const old = box;
+    pick(all.find(o => o !== old));
+    old.remove();
+  }
+};
+
+cv.onpointerdown = e => {
+  const t = e.target.closest('.custom-text-box, .overlay-img');
+  if (!t || !cv.contains(t)) return;
+  if (t.classList.contains('overlay-img')) {
+    selectOv(t);
+    drag = { el: t, ov: true, sx: e.clientX, sy: e.clientY, cx: t.cx, cy: t.cy };
+  } else {
+    pick(t);
+    drag = { el: t, sx: e.clientX - t.x, sy: e.clientY - t.y };
+  }
+  t.setPointerCapture(e.pointerId);
+};
+cv.onpointermove = e => {
+  if (!drag) return;
+  if (drag.ov) {
+    const o = drag.el;
+    o.cx = Math.min(1, Math.max(0, drag.cx + (e.clientX - drag.sx) / cv.clientWidth));
+    o.cy = Math.min(1, Math.max(0, drag.cy + (e.clientY - drag.sy) / cv.clientHeight));
+    layoutOv(o);
+  } else {
+    box.x = e.clientX - drag.sx;
+    box.y = e.clientY - drag.sy;
+    clampBox(box);
+  }
+};
+cv.onpointerup = cv.onpointercancel = () => drag = null;
+
+function applyAspect() {
+  const [w, h] = $('#aspect').value.split('/').map(Number);
+  Object.assign(cv.style, {
+    boxSizing: 'border-box',
+    aspectRatio: `${w} / ${h}`,
+    height: 'auto', minHeight: '0', maxHeight: 'none',
+    width: `min(100%, ${(70 * w / h).toFixed(1)}vh)`,
+    marginLeft: 'auto', marginRight: 'auto'
+  });
+  clampAll();
+}
+$('#aspect').onchange = applyAspect;
+window.addEventListener('resize', clampAll);
+
+const BORDER_STYLES = ['solid', 'dashed', 'double'];
+function applyBorder() {
+  if ($('#border-on').checked) {
+    cv.style.boxSizing = 'border-box';
+    cv.style.border = `10px ${BORDER_STYLES[$('#border-style').selectedIndex]} ${$('#border-color').value}`;
+  } else {
+    cv.style.border = 'none';
+  }
+  $('#border-style').disabled = $('#border-color').disabled = !$('#border-on').checked;
+  clampAll();
+}
+['#border-on', '#border-style', '#border-color'].forEach(s => {
+  $(s).oninput = $(s).onchange = applyBorder;
+});
+
+function applyFill() {
+  const on = $('#fill-on').checked;
+  const hex = $('#fill-color').value;
+  const a = $('#fill-opacity').value / 100;
+  const r = parseInt(hex.slice(1, 3), 16),
+        g = parseInt(hex.slice(3, 5), 16),
+        b = parseInt(hex.slice(5, 7), 16);
+  $$('.custom-text-box').forEach(o => {
+    o.style.backgroundColor = on ? `rgba(${r},${g},${b},${a})` : 'transparent';
+  });
+  $('#fill-color').disabled = $('#fill-opacity').disabled = !on;
+}
+['#fill-on', '#fill-color', '#fill-opacity'].forEach(s => {
+  $(s).oninput = $(s).onchange = applyFill;
+});
+
+const save = (blob, name) => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+
+const toBlob = (canvas, type, q) => new Promise(res => canvas.toBlob(res, type, q));
+
+const loaded = img => img.complete ? Promise.resolve() : new Promise(r => { img.onload = img.onerror = r; });
+
+async function renderCard(opaque) {
+  const S = 2;
+  const cr = cv.getBoundingClientRect();
+  const W = cr.width, H = cr.height;
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(W * S);
+  canvas.height = Math.round(H * S);
+  const ctx = canvas.getContext('2d');
+  ctx.scale(S, S);
+
+  if (opaque) { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H); }
+  if (bgMode() === 'template') {
+    tplFill(ctx, TEMPLATES[tplIndex], W, H);
+  } else if (bgImg) {
+    await loaded(bgImg);
+    const iw = bgImg.naturalWidth, ih = bgImg.naturalHeight;
+    if (iw && ih) {
+      const k = Math.max(W / iw, H / ih);
+      ctx.drawImage(bgImg, (W - iw * k) / 2, (H - ih * k) / 2, iw * k, ih * k);
+    }
+  } else {
+    const bgc = getComputedStyle(cv).backgroundColor;
+    if (bgc && bgc !== 'rgba(0, 0, 0, 0)' && bgc !== 'transparent') {
+      ctx.fillStyle = bgc; ctx.fillRect(0, 0, W, H);
+    }
+  }
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(cv.clientLeft, cv.clientTop, cv.clientWidth, cv.clientHeight);
+  ctx.clip();
+
+  for (const o of ovs()) {
+    await loaded(o);
+    if (!o.naturalWidth) continue;
+    const r = o.getBoundingClientRect();
+    ctx.globalAlpha = parseFloat(getComputedStyle(o).opacity);
+    ctx.drawImage(o, r.left - cr.left, r.top - cr.top, r.width, r.height);
+  }
+  ctx.globalAlpha = 1;
+
+  for (const b of $$('.custom-text-box')) {
+    const br = b.getBoundingClientRect();
+    const bx = br.left - cr.left, by = br.top - cr.top;
+    const bs = getComputedStyle(b);
+
+    if (bs.backgroundColor !== 'rgba(0, 0, 0, 0)' && bs.backgroundColor !== 'transparent') {
+      ctx.fillStyle = bs.backgroundColor;
+      const rad = parseFloat(bs.borderTopLeftRadius) || 0;
+      ctx.beginPath();
+      if (ctx.roundRect && rad) ctx.roundRect(bx, by, br.width, br.height, rad);
+      else ctx.rect(bx, by, br.width, br.height);
+      ctx.fill();
+    }
+
+    const p = b.querySelector('p');
+    const node = p && p.firstChild;
+    if (!node || node.nodeType !== 3 || !node.data) continue;
+    const ps = getComputedStyle(p);
+    ctx.font = `${ps.fontStyle} ${ps.fontWeight} ${ps.fontSize} ${ps.fontFamily}`;
+    try { await document.fonts.load(ctx.font, node.data); } catch (e) {}
+    ctx.fillStyle = ps.color;
+    ctx.textBaseline = 'alphabetic';
+
+    const sh = ps.textShadow;
+    if (sh && sh !== 'none') {
+      const col = sh.match(/rgba?\([^)]*\)/), nums = sh.replace(/rgba?\([^)]*\)/, '').match(/-?[\d.]+px/g);
+      if (col && nums) {
+        ctx.shadowColor = col[0];
+        ctx.shadowOffsetX = parseFloat(nums[0]); ctx.shadowOffsetY = parseFloat(nums[1]);
+        ctx.shadowBlur = parseFloat(nums[2] || 0);
+      }
+    }
+
+    const range = document.createRange();
+    const lines = [];
+    for (let i = 0; i < node.data.length; i++) {
+      const ch = node.data[i];
+      if (ch === '\n') continue;
+      range.setStart(node, i); range.setEnd(node, i + 1);
+      const r = range.getBoundingClientRect();
+      if (!r.height) continue;
+      const last = lines[lines.length - 1];
+      if (last && Math.abs(r.top - last.top) < r.height / 2) last.text += ch;
+      else lines.push({ text: ch, left: r.left, top: r.top });
+    }
+    const asc = ctx.measureText('Mg').fontBoundingBoxAscent;
+    for (const ln of lines) {
+      const x = ln.left - cr.left;
+      if (asc) { ctx.fillText(ln.text.replace(/\s+$/, ''), x, ln.top - cr.top + asc); }
+      else { ctx.textBaseline = 'top'; ctx.fillText(ln.text.replace(/\s+$/, ''), x, ln.top - cr.top); }
+    }
+    ctx.shadowColor = 'transparent'; ctx.shadowBlur = ctx.shadowOffsetX = ctx.shadowOffsetY = 0;
+  }
+  ctx.restore();
+
+  if ($('#border-on').checked) {
+    const w = 10, color = $('#border-color').value, style = $('#border-style').selectedIndex;
+    ctx.strokeStyle = color;
+    if (style === 2) {
+      ctx.lineWidth = w / 3;
+      ctx.strokeRect(w / 6, w / 6, W - w / 3, H - w / 3);
+      ctx.strokeRect(w * 5 / 6, w * 5 / 6, W - w * 5 / 3, H - w * 5 / 3);
+    } else {
+      ctx.lineWidth = w;
+      if (style === 1) ctx.setLineDash([w * 2, w]);
+      ctx.strokeRect(w / 2, w / 2, W - w, H - w);
+      ctx.setLineDash([]);
+    }
+  }
+  return { canvas, W, H };
+}
+
+function makePDF(jpeg, iw, ih, pw, ph) {
+  const enc = new TextEncoder(), parts = [], offs = [];
+  let len = 0;
+  const add = d => { const b = typeof d === 'string' ? enc.encode(d) : d; parts.push(b); len += b.length; };
+  const obj = (n, body) => { offs[n] = len; add(`${n} 0 obj\n`); body(); add('\nendobj\n'); };
+  add('%PDF-1.4\n');
+  obj(1, () => add('<< /Type /Catalog /Pages 2 0 R >>'));
+  obj(2, () => add('<< /Type /Pages /Kids [3 0 R] /Count 1 >>'));
+  obj(3, () => add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`));
+  obj(4, () => {
+    add(`<< /Type /XObject /Subtype /Image /Width ${iw} /Height ${ih} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`);
+    add(jpeg); add('\nendstream');
+  });
+  const content = `q ${pw} 0 0 ${ph} 0 0 cm /Im0 Do Q`;
+  obj(5, () => add(`<< /Length ${content.length} >>\nstream\n${content}\nendstream`));
+  const xref = len;
+  add('xref\n0 6\n0000000000 65535 f \n');
+  for (let n = 1; n <= 5; n++) add(String(offs[n]).padStart(10, '0') + ' 00000 n \n');
+  add(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+  return new Blob(parts, { type: 'application/pdf' });
+}
+
+$('#export').onclick = async () => {
+  const btn = $('#export'), fmt = $('#export-format').selectedIndex, label = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Exporting…';
+  try {
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    const { canvas, W, H } = await renderCard(fmt !== 0);
+    if (fmt === 0) {
+      save(await toBlob(canvas, 'image/png'), 'art-card.png');
+    } else if (fmt === 1) {
+      save(await toBlob(canvas, 'image/jpeg', 0.8), 'art-card.jpg');
+    } else {
+      const jpg = new Uint8Array(await (await toBlob(canvas, 'image/jpeg', 0.95)).arrayBuffer());
+      save(makePDF(jpg, canvas.width, canvas.height, (W * 0.75).toFixed(2), (H * 0.75).toFixed(2)), 'art-card.pdf');
+    }
+  } catch (err) {
+    console.error(err);
+    alert('Export failed — see the browser console for details.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = label;
+  }
+};
+
+place(4);
+pick(box);
+applyAspect();
+applyBorder();
+applyFill();
+applyBackground();
+updateOvUI();
 </script>
-
 </body>
 </html>
